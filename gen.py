@@ -166,64 +166,64 @@ PRODUCTS = [
 BY_SLUG = {p["slug"]: p for p in PRODUCTS}
 CAPSULE = [p["slug"] for p in PRODUCTS]
 
-CATS = [("shoes", "Shoes", "frame-v2-3s.jpg"),
-        ("bottoms", "Bottoms", "frame-v2-1s.jpg"),
-        ("tops", "Tops", "look02-top.jpg"),
-        ("outerwear", "Outerwear", "look02-coat.jpg"),
-        ("dresses", "Dresses", "dress-1.webp"),
-        ("accessories", "Accessories", "hand-ring.jpg")]
+CATS = [("shoes", "Shoes", ""),
+        ("bottoms", "Bottoms", ""),
+        ("tops", "Tops", ""),
+        ("outerwear", "Outerwear", ""),
+        ("dresses", "Dresses", ""),
+        ("accessories", "Accessories", "")]
 
 LOOKS = [
- dict(img="", title="Look 1 — The night errand",
+ dict(img="post-capsule-night.webp", title="Look 1 — The night errand",
       text="The late-night corner store run. Leather jacket, ribbed top, leggings, combat boots, crescent bag — five pieces, all black, textures doing the talking.",
       pieces=["trendy-queen-leather-jacket", "anrabess-ribbed-top", "fullsoft-leggings-3-pack-black", "amazon-essentials-combat-boots", "baggu-crescent-bag"]),
- dict(img="dress-1.webp", title="Look 2 — The dress and the shoe",
+ dict(img="", title="Look 2 — The dress and the shoe",
       text="The contrast formula: a soft dress and a hard shoe. Cable-knit dress, leggings as tights, the high-tops, one bow ring, white nails.",
       pieces=["vafoly-cable-knit-dress-black", "fullsoft-leggings-3-pack-black", "vans-sk8-hi-dark-gum-black", "jewelrypalace-silver-bow-ring", "essie-blanc-nail-polish"]),
- dict(img="dress-2.webp", title="Look 3 — The grey one",
+ dict(img="", title="Look 3 — The grey one",
       text="Same formula, one variable changed. Grey dress, same leggings, same high-tops, same bag, same ring, same nails.",
       pieces=["trendy-queen-crew-neck-dress-grey", "fullsoft-leggings-3-pack-black", "vans-sk8-hi-dark-gum-black", "baggu-crescent-bag", "jewelrypalace-silver-bow-ring", "essie-blanc-nail-polish"]),
 ]
 
 BLOG = [
  dict(slug="gum-sole-is-the-whole-point", file="post-1-high-tops.md",
-      title="The Gum Sole Is the Whole Point", img="frame-v2-3s.jpg",
+      title="The Gum Sole Is the Whole Point", img="",
       occasion="Coffee run", date="Nov 26, 2026",
       dek="The shoes are the only thing in the outfit with any warmth in them at all — and that is the whole trick."),
  dict(slug="cheapest-things-asked-about-most", file="post-3-cheapest-pieces.md",
-      title="The Cheapest Things I Own Get Asked About the Most", img="hand-ring.jpg",
+      title="The Cheapest Things I Own Get Asked About the Most", img="",
       occasion="Every day", date="Nov 26, 2026",
       dek="The polish is ten dollars. The ring is about fifteen. They get more questions than everything else combined."),
  dict(slug="seven-ways-to-wear-black-leggings", file="post-4-leggings-seven-ways.md",
-      title="7 Ways to Wear Black Leggings That Actually Stay Opaque — Starting at $21", img="",
+      title="7 Ways to Wear Black Leggings That Actually Stay Opaque — Starting at $21", img="post-leggings-aisle.webp",
       occasion="Coffee run", date="Nov 30, 2026",
       dek="One pair of black leggings, seven ways to wear them — and the opacity test that actually matters."),
  dict(slug="five-things-gum-sole-high-tops", file="post-5-hightops-five-things.md",
-      title="5 Things That Make Gum-Sole High-Tops Worth the Money — Starting at $56", img="",
+      title="5 Things That Make Gum-Sole High-Tops Worth the Money — Starting at $56", img="post-hightops-step.webp",
       occasion="Coffee run", date="Nov 30, 2026",
       dek="Not every gum sole is worth it. Five things to check before you pay for the look."),
  dict(slug="nine-things-silver-ring-under-20", file="post-6-ring-nine-checks.md",
-      title="9 Things to Check Before You Buy a Silver Ring Under $20", img="",
+      title="9 Things to Check Before You Buy a Silver Ring Under $20", img="post-ring-hand.webp",
       occasion="Every day", date="Nov 30, 2026",
       dek="A fifteen-dollar ring that turns your finger green is not a bargain. Nine checks, one ring that passes them."),
  dict(slug="six-ways-white-nail-polish", file="post-7-polish-six-ways.md",
-      title="6 Ways to Wear White Nail Polish That Doesn't Streak — Starting at $10", img="",
+      title="6 Ways to Wear White Nail Polish That Doesn't Streak — Starting at $10", img="post-polish-hand.webp",
       occasion="Every day", date="Nov 30, 2026",
       dek="White polish streaks. These six ways keep it from doing that."),
  dict(slug="eight-ways-cable-knit-dress", file="post-8-cable-knit-dress-eight-ways.md",
-      title="8 Ways to Wear a Cable-Knit Dress This Autumn — Starting at $39", img="",
+      title="8 Ways to Wear a Cable-Knit Dress This Autumn — Starting at $39", img="post-cable-knit-dress.webp",
       occasion="Date night", date="Nov 30, 2026",
       dek="One cable-knit dress, eight outfits — the whole point of a capsule."),
  dict(slug="five-ways-oversized-sweater-dress", file="post-9-sweater-dress-five-ways.md",
-      title="5 Ways to Make an Oversized Sweater Dress Read Expensive — Starting at $43", img="",
+      title="5 Ways to Make an Oversized Sweater Dress Read Expensive — Starting at $43", img="post-sweater-dress.webp",
       occasion="Date night", date="Nov 30, 2026",
       dek="Oversized reads sloppy until it reads expensive. Five rules that flip it."),
  dict(slug="all-black-autumn-capsule-ten-pieces", file="post-10-capsule-ten-pieces.md",
-      title="The All-Black Autumn Capsule: 10 Pieces, 3 Looks", img="",
+      title="The All-Black Autumn Capsule: 10 Pieces, 3 Looks", img="post-capsule-night.webp",
       occasion="Night errand", date="Nov 30, 2026",
       dek="Ten pieces, three looks, one colour — and the whole thing costs $329.18."),
  dict(slug="what-to-wear-with-gum-sole-high-tops", file="post-11-hightops-seven-outfits.md",
-      title="What to Wear With Gum-Sole High-Tops: 7 Outfits", img="",
+      title="What to Wear With Gum-Sole High-Tops: 7 Outfits", img="post-hightops-outfits.webp",
       occasion="Coffee run", date="Nov 30, 2026",
       dek="Seven outfits built on one shoe, because the shoe is doing all the work."),
 ]
@@ -286,10 +286,9 @@ window.SHOP_PRODUCTS = {products_js};
 def products_js(root):
     rows = []
     for p in PRODUCTS:
-        rows.append('{{name:{},cat:{},detail:{},url:{},img:{}}}'.format(
+        rows.append('{{name:{},cat:{},detail:{},url:{}}}'.format(
             js(p["name"]), js(p["catlabel"]), js(p["desc"][:120]),
-            js(root + "products/" + p["slug"] + ".html"),
-            js(root + "assets/" + p["img"])))
+            js(root + "products/" + p["slug"] + ".html")))
     return "[" + ",".join(rows) + "]"
 
 def js(s):
@@ -309,14 +308,13 @@ def rating_html(p):
 def card(p, root):
     sw = "".join('<span class="sw" style="background:{}" title="{}"></span>'.format(c[1], c[0]) for c in p["colors"])
     return ('<a class="card" href="{root}products/{slug}.html">'
-            '<div class="ph"><img src="{root}assets/{img}" alt="{name}" loading="lazy"></div>'
             '<h3>{name}</h3>'
             '<div class="price"><span class="sale">{price}</span><span class="store"> · {store}</span></div>'
             '{rating}'
             '<div class="occasion">{occ}</div>'
             '<div class="swatches">{sw}</div>'
             '<div class="variants">{colors} · {sizes}</div></a>').format(
-        root=root, slug=p["slug"], img=p["img"], name=html.escape(p["name"]),
+        root=root, slug=p["slug"], name=html.escape(p["name"]),
         price=p["price"], store=p["store"], rating=rating_html(p),
         occ=p["occasion"], sw=sw,
         colors=" / ".join(c[0] for c in p["colors"]), sizes=p["sizes_text"])
@@ -334,11 +332,11 @@ def build_index():
     root = ""
     grid = "".join(card(p, root) for p in PRODUCTS)
     tiles = "".join(
-        '<a class="tile" href="{root}{slug}.html"><img src="{root}assets/{img}" alt="{label}"><div class="t"><h3>{label}</h3><span>Shop</span></div></a>'.format(
-            root=root, slug=s, label=l, img=i) for s, l, i in CATS)
+        '<a class="tile" href="{root}{slug}.html">{tim}<div class="t"><h3>{label}</h3><span>Shop</span></div></a>'.format(
+            root=root, slug=s, label=l, tim=imgtag(root, i, l)) for s, l, i in CATS)
     capsule = "".join(
-        '<a href="products/{slug}.html"><img src="assets/{img}" alt="{name}" loading="lazy"></a>'.format(
-            slug=s, img=BY_SLUG[s]["img"], name=html.escape(BY_SLUG[s]["name"])) for s in CAPSULE)
+        '<a href="products/{slug}.html"></a>'.format(
+            slug=s) for s in CAPSULE)
     looks = "".join(
         '<div class="look">{lim}<h3>{title}</h3><p>{text}</p>'
         '<p class="pieces">{pieces}</p></div>'.format(
@@ -351,10 +349,7 @@ def build_index():
             slug=b["slug"], eim=imgtag("", b["img"], html.escape(b["title"])), title=html.escape(b["title"]), occ=b["occasion"], date=b["date"]) for b in newest)
     body = """
 <section class="hero">
-<div class="slide on"><img src="assets/frame-v2-1s.jpg" alt="Black high-top shoes, black leggings and oversized black knit sweater on wet autumn leaves"></div>
-<div class="slide"><img src="assets/frame-v2-3s.jpg" alt="Black high-top shoes with gum soles on wet autumn leaves"></div>
 <div class="label"><h1>Autumn Capsule 01</h1><a href="#featured">Shop</a></div>
-<div class="dots"><i class="on"></i><i></i></div>
 </section>
 <div class="wrap">
 <section class="sec" id="featured">
@@ -376,9 +371,6 @@ def build_index():
 <p>A soft dress and a hard shoe is a better outfit than a soft dress and a soft shoe — somebody has to be the tough one. The cable-knit dress plus the high-tops is the pairing the whole capsule is built around.</p>
 <p><a class="viewall" href="products/vafoly-cable-knit-dress-black.html">Shop the dress →</a> &nbsp; <a class="viewall" href="products/vans-sk8-hi-dark-gum-black.html">Shop the shoes →</a></p>
 </div>
-<div class="contrast-imgs">
-<a href="products/vafoly-cable-knit-dress-black.html"><img src="assets/dress-1.webp" alt="Black cable-knit sweater dress"></a>
-<a href="products/vans-sk8-hi-dark-gum-black.html"><img src="assets/frame-v2-3s.jpg" alt="Black high-top shoes with gum soles"></a>
 </div>
 </section>
 
@@ -447,10 +439,8 @@ def build_pdps():
     for p in PRODUCTS:
         others = [q for q in PRODUCTS if q is not p]
         fbt = "".join(card(q, "../") for q in others)
-        thumbs = "".join(
-            '<img src="../assets/{g}" data-full="../assets/{g}" data-idx="{n}" class="{sel}" alt="">'.format(
-                g=g, n=n, sel="sel" if n == 0 else "") for n, g in enumerate(p["gallery"]))
-        dots = "".join('<i class="{}"></i>'.format("on" if n == 0 else "") for n in range(len(p["gallery"])))
+        thumbs = ""
+        dots = ""
         sws = "".join('<span class="sw{}" style="background:{}" data-color="{}" title="{}"></span>'.format(
             " sel" if n == 0 else "", c[1], c[0], c[0]) for n, c in enumerate(p["colors"]))
         price_html = '<p class="price"><span class="sale">{}</span></p><p class="pricecheck">Price checked {} — {} sets the final price at checkout.</p>'.format(
@@ -462,9 +452,6 @@ def build_pdps():
         body = """
 <div class="pdp">
 <div class="gallery">
-<img class="main" id="pdpMain" src="../assets/{img}" alt="{name}">
-<div class="thumbs">{thumbs}</div>
-<div class="dots">{dots}</div>
 </div>
 <div class="buy">
 <p class="caps" style="color:#999">{catlabel} · Autumn Capsule 01 · {occ}</p>
@@ -489,7 +476,7 @@ def build_pdps():
 </div>
 </div>
 <section class="fbt"><h2>Complete the look</h2><div class="row">{fbt}</div></section>
-""".format(img=p["img"], name=html.escape(p["name"]), thumbs=thumbs, dots=dots,
+""".format(name=html.escape(p["name"]), thumbs=thumbs, dots=dots,
            catlabel=p["catlabel"], occ=p["occasion"], voice=html.escape(p["voice"]),
            price_html=price_html, rating=rating,
            color0=p["colors"][0][0], sws=sws, sizes=p["sizes_text"],
