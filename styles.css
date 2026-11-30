@@ -291,3 +291,12 @@ footer .disc{max-width:1440px;margin:0 auto;padding:0 16px 30px;font-size:12px;c
 .post-foot li{padding:6px 0;border-bottom:1px solid var(--line)}
 .post-foot li a{font-size:13px;color:var(--grey);word-break:break-all}
 .post-foot li a:hover{color:var(--ink)}
+
+/* ---------- lookbook ---------- */
+.looks{display:grid;grid-template-columns:1fr;gap:22px}
+@media (min-width:700px){.looks{grid-template-columns:repeat(3,1fr)}}
+.look img{width:100%;aspect-ratio:2/3;object-fit:cover}
+.look h3{font-size:16px;font-weight:600;line-height:1.4;margin-top:12px}
+.look p{font-size:14px;color:var(--grey);line-height:1.7;margin-top:8px}
+.look .pieces{margin-top:10px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;line-height:2}
+.look .pieces a{font-weight:600;text-decoration:underline;text-underline-offset:3px;color:var(--ink)}

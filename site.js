@@ -9,7 +9,7 @@
   var ann = $('#announceText');
   var headlines = [
     'The black-and-gum high-tops — $56 on TikTok Shop',
-    'Autumn Capsule 01 — six pieces, one all-black look',
+    'Autumn Capsule 01 — ten pieces, three looks, one colour',
     'Every link goes to the exact piece in the photo'
   ];
   var hi = 0;
