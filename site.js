@@ -60,7 +60,7 @@
       return (p.name + ' ' + p.cat + ' ' + p.detail).toLowerCase().indexOf(q) !== -1;
     }).slice(0, 6);
     results.innerHTML = hits.length ? hits.map(function (p) {
-      return '<a href="' + p.url + '"><img src="' + p.img + '" alt=""><span><b>' + p.name +
+      return '<a href="' + p.url + '"><span><b>' + p.name +
         '</b><span>' + p.cat + '</span></span></a>';
     }).join('') : '<p style="grid-column:1/-1;color:#777;font-size:13px">No matches — try “knit”, “shoes” or “dress”.</p>';
   }
