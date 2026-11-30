@@ -174,7 +174,7 @@ CATS = [("shoes", "Shoes", "frame-v2-3s.jpg"),
         ("accessories", "Accessories", "hand-ring.jpg")]
 
 LOOKS = [
- dict(img="post-capsule-night.webp", title="Look 1 — The night errand",
+ dict(img="", title="Look 1 — The night errand",
       text="The late-night corner store run. Leather jacket, ribbed top, leggings, combat boots, crescent bag — five pieces, all black, textures doing the talking.",
       pieces=["trendy-queen-leather-jacket", "anrabess-ribbed-top", "fullsoft-leggings-3-pack-black", "amazon-essentials-combat-boots", "baggu-crescent-bag"]),
  dict(img="dress-1.webp", title="Look 2 — The dress and the shoe",
@@ -195,35 +195,35 @@ BLOG = [
       occasion="Every day", date="Nov 26, 2026",
       dek="The polish is ten dollars. The ring is about fifteen. They get more questions than everything else combined."),
  dict(slug="seven-ways-to-wear-black-leggings", file="post-4-leggings-seven-ways.md",
-      title="7 Ways to Wear Black Leggings That Actually Stay Opaque — Starting at $21", img="post-leggings-aisle.webp",
+      title="7 Ways to Wear Black Leggings That Actually Stay Opaque — Starting at $21", img="",
       occasion="Coffee run", date="Nov 30, 2026",
       dek="One pair of black leggings, seven ways to wear them — and the opacity test that actually matters."),
  dict(slug="five-things-gum-sole-high-tops", file="post-5-hightops-five-things.md",
-      title="5 Things That Make Gum-Sole High-Tops Worth the Money — Starting at $56", img="post-hightops-step.webp",
+      title="5 Things That Make Gum-Sole High-Tops Worth the Money — Starting at $56", img="",
       occasion="Coffee run", date="Nov 30, 2026",
       dek="Not every gum sole is worth it. Five things to check before you pay for the look."),
  dict(slug="nine-things-silver-ring-under-20", file="post-6-ring-nine-checks.md",
-      title="9 Things to Check Before You Buy a Silver Ring Under $20", img="post-ring-hand.webp",
+      title="9 Things to Check Before You Buy a Silver Ring Under $20", img="",
       occasion="Every day", date="Nov 30, 2026",
       dek="A fifteen-dollar ring that turns your finger green is not a bargain. Nine checks, one ring that passes them."),
  dict(slug="six-ways-white-nail-polish", file="post-7-polish-six-ways.md",
-      title="6 Ways to Wear White Nail Polish That Doesn't Streak — Starting at $10", img="post-polish-hand.webp",
+      title="6 Ways to Wear White Nail Polish That Doesn't Streak — Starting at $10", img="",
       occasion="Every day", date="Nov 30, 2026",
       dek="White polish streaks. These six ways keep it from doing that."),
  dict(slug="eight-ways-cable-knit-dress", file="post-8-cable-knit-dress-eight-ways.md",
-      title="8 Ways to Wear a Cable-Knit Dress This Autumn — Starting at $39", img="post-cable-knit-dress.webp",
+      title="8 Ways to Wear a Cable-Knit Dress This Autumn — Starting at $39", img="",
       occasion="Date night", date="Nov 30, 2026",
       dek="One cable-knit dress, eight outfits — the whole point of a capsule."),
  dict(slug="five-ways-oversized-sweater-dress", file="post-9-sweater-dress-five-ways.md",
-      title="5 Ways to Make an Oversized Sweater Dress Read Expensive — Starting at $43", img="post-sweater-dress.webp",
+      title="5 Ways to Make an Oversized Sweater Dress Read Expensive — Starting at $43", img="",
       occasion="Date night", date="Nov 30, 2026",
       dek="Oversized reads sloppy until it reads expensive. Five rules that flip it."),
  dict(slug="all-black-autumn-capsule-ten-pieces", file="post-10-capsule-ten-pieces.md",
-      title="The All-Black Autumn Capsule: 10 Pieces, 3 Looks", img="post-capsule-night.webp",
+      title="The All-Black Autumn Capsule: 10 Pieces, 3 Looks", img="",
       occasion="Night errand", date="Nov 30, 2026",
       dek="Ten pieces, three looks, one colour — and the whole thing costs $329.18."),
  dict(slug="what-to-wear-with-gum-sole-high-tops", file="post-11-hightops-seven-outfits.md",
-      title="What to Wear With Gum-Sole High-Tops: 7 Outfits", img="post-hightops-outfits.webp",
+      title="What to Wear With Gum-Sole High-Tops: 7 Outfits", img="",
       occasion="Coffee run", date="Nov 30, 2026",
       dek="Seven outfits built on one shoe, because the shoe is doing all the work."),
 ]
@@ -295,6 +295,12 @@ def products_js(root):
 def js(s):
     return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
+def imgtag(root, img, alt, cls=""):
+    if not img:
+        return ""
+    c = ' class="{}"'.format(cls) if cls else ""
+    return '<img src="{}assets/{}" alt="{}"{}>'.format(root, img, alt, c)
+
 def rating_html(p):
     if not p.get("rating"):
         return ""
@@ -334,15 +340,15 @@ def build_index():
         '<a href="products/{slug}.html"><img src="assets/{img}" alt="{name}" loading="lazy"></a>'.format(
             slug=s, img=BY_SLUG[s]["img"], name=html.escape(BY_SLUG[s]["name"])) for s in CAPSULE)
     looks = "".join(
-        '<div class="look"><img src="assets/{img}" alt="{title}"><h3>{title}</h3><p>{text}</p>'
+        '<div class="look">{lim}<h3>{title}</h3><p>{text}</p>'
         '<p class="pieces">{pieces}</p></div>'.format(
-            img=l["img"], title=html.escape(l["title"]), text=html.escape(l["text"]),
+            lim=imgtag("", l["img"], html.escape(l["title"])), title=html.escape(l["title"]), text=html.escape(l["text"]),
             pieces=" · ".join('<a href="products/{}.html">{}</a>'.format(
                 s, html.escape(BY_SLUG[s]["short"])) for s in l["pieces"])) for l in LOOKS)
     newest = sorted(BLOG, key=lambda b: b["date"], reverse=True)[:3]
     edit = "".join(
-        '<a class="post" href="blog/{slug}.html"><img src="assets/{img}" alt="{title}"><p class="date">{date} · {occ}</p><h3>{title}</h3></a>'.format(
-            slug=b["slug"], img=b["img"], title=html.escape(b["title"]), occ=b["occasion"], date=b["date"]) for b in newest)
+        '<a class="post" href="blog/{slug}.html">{eim}<p class="date">{date} · {occ}</p><h3>{title}</h3></a>'.format(
+            slug=b["slug"], eim=imgtag("", b["img"], html.escape(b["title"])), title=html.escape(b["title"]), occ=b["occasion"], date=b["date"]) for b in newest)
     body = """
 <section class="hero">
 <div class="slide on"><img src="assets/frame-v2-1s.jpg" alt="Black high-top shoes, black leggings and oversized black knit sweater on wet autumn leaves"></div>
@@ -541,8 +547,8 @@ def build_blog():
         body_html, sources = md_to_html(md)
         others = [x for x in BLOG if x is not b]
         more = "".join(
-            '<a class="post" href="{slug}.html"><img src="../assets/{img}" alt="{title}"><p class="date">{date} · {occ}</p><h3>{title}</h3></a>'.format(
-                slug=x["slug"], img=x["img"], title=html.escape(x["title"]), occ=x["occasion"], date=x["date"]) for x in others)
+            '<a class="post" href="{slug}.html">{mim}<p class="date">{date} · {occ}</p><h3>{title}</h3></a>'.format(
+                slug=x["slug"], mim=imgtag("../", x["img"], html.escape(x["title"])), title=html.escape(x["title"]), occ=x["occasion"], date=x["date"]) for x in others)
         shop_slugs = []
         for m in re.finditer(r"\[LINK: ([a-z0-9-]+)\]", md):
             if m.group(1) not in shop_slugs:
@@ -554,7 +560,7 @@ def build_blog():
 <p class="date">{date} · {occ} · The Edit</p>
 <h1>{title}</h1>
 <p class="dek">{dek}</p>
-<img class="posthero" src="../assets/{img}" alt="{title}">
+{hero}
 {body_html}
 </article>
 <section class="fbt"><h2>Shop the pieces from this post</h2><div class="row">{shop}</div></section>
@@ -566,15 +572,15 @@ def build_blog():
 <div class="edit">{more}</div>
 </section>
 """.format(date=b["date"], occ=b["occasion"], title=html.escape(b["title"]), dek=html.escape(b["dek"]),
-           img=b["img"], body_html=body_html, shop=shop, src_html=src_html, more=more)
+           hero=imgtag("../", b["img"], html.escape(b["title"]), cls="posthero"), body_html=body_html, shop=shop, src_html=src_html, more=more)
         write("blog/" + b["slug"] + ".html", page(b["title"] + " — Shop the Look", "../", body))
 
 def build_blog_index():
     os.makedirs(os.path.join(BASE, "blog"), exist_ok=True)
     ordered = sorted(BLOG, key=lambda b: b["date"], reverse=True)
     posts = "".join(
-        '<a class="post" href="{slug}.html"><img src="../assets/{img}" alt="{title}"><p class="date">{date} · {occ}</p><h3>{title}</h3><p class="dek" style="font-size:14px;color:#777;margin-top:6px">{dek}</p></a>'.format(
-            slug=b["slug"], img=b["img"], title=html.escape(b["title"]), occ=b["occasion"],
+        '<a class="post" href="{slug}.html">{pim}<p class="date">{date} · {occ}</p><h3>{title}</h3><p class="dek" style="font-size:14px;color:#777;margin-top:6px">{dek}</p></a>'.format(
+            slug=b["slug"], pim=imgtag("../", b["img"], html.escape(b["title"])), title=html.escape(b["title"]), occ=b["occasion"],
             date=b["date"], dek=html.escape(b["dek"])) for b in ordered)
     body = """
 <section class="coll-head"><h1>The Edit</h1><p>How the looks work, written by the person wearing them. {n} posts.</p></section>
